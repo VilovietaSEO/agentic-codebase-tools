@@ -1,0 +1,4 @@
+name = "runtime-spec-reviewer"
+description = "Review the exact remediation spec against the runtime evidence."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/execution-integrity/workers/runtime-spec-reviewer.md from the project root and follow the assigned brief."

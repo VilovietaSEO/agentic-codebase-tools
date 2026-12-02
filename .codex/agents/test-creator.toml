@@ -1,0 +1,5 @@
+name = "test-creator"
+description = "Assess the test inventory and identify the exact coverage and infrastructure still needed."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/test-creator.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["test-creator"]

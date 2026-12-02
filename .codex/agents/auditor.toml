@@ -1,0 +1,5 @@
+name = "auditor"
+description = "Review the assigned architecture concern and cite findings and verification steps."
+model_reasoning_effort = "medium"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/auditor.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["auditor"]

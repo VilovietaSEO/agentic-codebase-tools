@@ -1,0 +1,5 @@
+name = "tester"
+description = "Execute the assigned test mode and document observed results, failures, and missing coverage."
+model_reasoning_effort = "medium"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/tester.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["tester"]

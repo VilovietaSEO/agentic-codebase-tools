@@ -1,0 +1,4 @@
+name = "runtime-synthesizer"
+description = "Prioritize runtime findings and create the assigned synthesis or findings artifact."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/execution-integrity/workers/runtime-synthesizer.md from the project root and follow the assigned brief."

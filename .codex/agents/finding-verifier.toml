@@ -1,0 +1,5 @@
+name = "finding-verifier"
+description = "Independently verify consequential Architecture findings against source or observed behavior."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/architecture/workers/finding-verifier.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["finding-verifier"]

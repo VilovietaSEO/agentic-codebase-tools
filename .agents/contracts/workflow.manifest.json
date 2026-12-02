@@ -1,0 +1,159 @@
+{
+  "kind": "workflow",
+  "description": "Managed workflow design stages",
+  "stages": [
+    {
+      "name": "architecture-context-probe",
+      "taskId": "workflow:architecture-context-probe",
+      "taskKind": "artifact",
+      "agentRole": "architecture",
+      "template": "workflow/references/architecture-context.md",
+      "outputPath": "design/architecture-context-probe.md",
+      "completionMarker": "status-line"
+    },
+    {
+      "name": "preflight",
+      "taskId": "workflow:preflight",
+      "taskKind": "artifact",
+      "agentRole": "architecture",
+      "template": "workflow/references/preflight.md",
+      "outputPath": "design/preflight.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:architecture-context-probe"
+      ]
+    },
+    {
+      "name": "trace",
+      "taskId": "workflow:trace",
+      "taskKind": "artifact",
+      "agentRole": "architecture",
+      "template": "workflow/references/preflight.md",
+      "outputPath": "design/trace.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:preflight"
+      ],
+      "optional": true,
+      "requiredFor": "context-acquisition"
+    },
+    {
+      "name": "research",
+      "taskId": "workflow:research",
+      "taskKind": "artifact",
+      "agentRole": "researcher",
+      "template": "workflow/workers/researcher.md",
+      "outputPath": "design/research.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:preflight"
+      ],
+      "optional": true,
+      "requiredFor": "context-acquisition"
+    },
+    {
+      "name": "context-acquisition",
+      "taskId": "workflow:context-acquisition",
+      "taskKind": "artifact",
+      "agentRole": "architecture",
+      "template": "workflow/references/architecture-context.md",
+      "outputPath": "design/context-acquisition.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:preflight"
+      ]
+    },
+    {
+      "name": "design-draft",
+      "taskId": "workflow:design-draft",
+      "taskKind": "artifact",
+      "agentRole": "architecture",
+      "template": "workflow/references/design.md",
+      "outputPath": "design/design-draft.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:context-acquisition"
+      ]
+    },
+    {
+      "name": "universal-spec",
+      "taskId": "workflow:universal-spec",
+      "taskKind": "artifact",
+      "agentRole": "architecture",
+      "template": "workflow/references/spec-and-review.md",
+      "outputPath": "spec/universal-spec.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:design-draft"
+      ]
+    },
+    {
+      "name": "review-runtime",
+      "taskId": "workflow:review-runtime",
+      "taskKind": "artifact",
+      "agentRole": "specialist-reviewer",
+      "template": "workflow/references/specialist-reviews.md",
+      "outputPath": "design/review-runtime.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:universal-spec"
+      ],
+      "optional": true,
+      "requiredFor": "spec-review"
+    },
+    {
+      "name": "review-trust",
+      "taskId": "workflow:review-trust",
+      "taskKind": "artifact",
+      "agentRole": "specialist-reviewer",
+      "template": "workflow/references/specialist-reviews.md",
+      "outputPath": "design/review-trust.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:universal-spec"
+      ],
+      "optional": true,
+      "requiredFor": "spec-review"
+    },
+    {
+      "name": "review-data",
+      "taskId": "workflow:review-data",
+      "taskKind": "artifact",
+      "agentRole": "specialist-reviewer",
+      "template": "workflow/references/specialist-reviews.md",
+      "outputPath": "design/review-data.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:universal-spec"
+      ],
+      "optional": true,
+      "requiredFor": "spec-review"
+    },
+    {
+      "name": "review-ui",
+      "taskId": "workflow:review-ui",
+      "taskKind": "artifact",
+      "agentRole": "specialist-reviewer",
+      "template": "workflow/references/specialist-reviews.md",
+      "outputPath": "design/review-ui.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:universal-spec"
+      ],
+      "optional": true,
+      "requiredFor": "spec-review"
+    },
+    {
+      "name": "spec-review",
+      "taskId": "workflow:spec-review",
+      "taskKind": "artifact",
+      "agentRole": "task-reviewer",
+      "template": "workflow/references/spec-and-review.md",
+      "outputPath": "design/spec-review.md",
+      "completionMarker": "status-line",
+      "dependsOn": [
+        "workflow:universal-spec"
+      ]
+    }
+  ]
+}

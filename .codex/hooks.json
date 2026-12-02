@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|Shell|shell_command|exec_command|Edit|Write|apply_patch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=$(git rev-parse --show-toplevel 2>/dev/null || pwd); PATH=\"$root/node_modules/.bin:$PATH\" tsx \"$root/.codex/hooks/agent_runtime_policy.ts\"",
+            "timeout": 5,
+            "statusMessage": "Checking Codex agent runtime policy"
+          }
+        ]
+      },
+      {
+        "matcher": "^(apply_patch|Edit|Write)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=$(git rev-parse --show-toplevel 2>/dev/null || pwd); PATH=\"$root/node_modules/.bin:$PATH\" tsx \"$root/.codex/hooks/comment_guard.ts\"",
+            "timeout": 5,
+            "statusMessage": "Checking comment policy"
+          }
+        ]
+      }
+    ]
+  }
+}

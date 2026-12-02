@@ -1,0 +1,5 @@
+name = "live-runner"
+description = "Verify behavior against an authorized running stack and clean up assigned test resources."
+model_reasoning_effort = "medium"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/live-runner.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["live-runner"]

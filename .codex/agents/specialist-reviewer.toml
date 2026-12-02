@@ -1,0 +1,5 @@
+name = "specialist-reviewer"
+description = "Review one selected runtime, trust, data, or user-journey lane of a Universal Spec."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/workflow/workers/specialist-reviewer.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["specialist-reviewer"]

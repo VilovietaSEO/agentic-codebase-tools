@@ -1,0 +1,5 @@
+name = "diagnose-auditor"
+description = "Architecture diagnose worker. Reads inventory artifacts and code, then writes one diagnostic artifact."
+model_reasoning_effort = "medium"
+developer_instructions = """Read `.agents/skills/architecture/workers/diagnose-auditor.md` from the ADW-2 project root, then follow the assigned brief. Use the specified method and evidence files. Load the coordinator skill only if the brief calls for it."""
+nickname_candidates = ["diagnose-auditor"]

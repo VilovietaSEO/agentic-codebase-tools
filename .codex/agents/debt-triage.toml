@@ -1,0 +1,5 @@
+name = "debt-triage"
+description = "Evaluate phase or plan findings and identify required corrective work before convergence."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/debt-triage.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["debt-triage"]

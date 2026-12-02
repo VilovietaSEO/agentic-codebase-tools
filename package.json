@@ -1,0 +1,25 @@
+{
+  "name": "adw-2",
+  "private": true,
+  "scripts": {
+    "architecture": "tsx .agents/scripts/architecture-runner.ts",
+    "tasks": "tsx .agents/scripts/tasks.ts",
+    "audit": "tsx .agents/scripts/audit-db.ts",
+    "test": "npm run test:adw && npm run test:code-graph",
+    "test:adw": "node --test test/*-smoke.cjs",
+    "test:code-graph": "python3 -m unittest discover -s test/code-graph",
+    "workflow": "tsx .agents/scripts/workflow-runner.ts",
+    "orchestrate": "tsx .agents/scripts/task-orchestration-runner.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.2.0",
+    "commander": "14.0.3"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}

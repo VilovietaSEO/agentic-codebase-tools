@@ -1,0 +1,5 @@
+name = "scenario-writer"
+description = "Write executable user scenarios with observable outcomes and test prerequisites."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/scenario-writer.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["scenario-writer"]

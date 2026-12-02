@@ -1,0 +1,5 @@
+name = "silent-failure-hunter"
+description = "Trace assigned failure paths and identify swallowed errors or falsely successful results."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/silent-failure-hunter.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["silent-failure-hunter"]

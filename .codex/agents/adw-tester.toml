@@ -1,0 +1,5 @@
+name = "adw-tester"
+description = "Exercise the authorized live system and preserve request, response, and runtime evidence."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/adw-tester.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["adw-tester"]

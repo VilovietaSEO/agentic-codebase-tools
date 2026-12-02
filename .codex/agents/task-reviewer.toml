@@ -1,0 +1,5 @@
+name = "task-reviewer"
+description = "Review a Universal Spec against the Workflow checklist or verify flagged TaskRecord findings against their source evidence."
+model_reasoning_effort = "medium"
+developer_instructions = """Read `.agents/skills/workflow/workers/task-reviewer.md` from the ADW-2 project root, then follow the assigned brief. Use the specified method and evidence files. Load the coordinator skill only if the brief calls for it."""
+nickname_candidates = ["task-reviewer"]

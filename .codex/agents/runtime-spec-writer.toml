@@ -1,0 +1,4 @@
+name = "runtime-spec-writer"
+description = "Turn accepted runtime findings into an executable Universal Spec."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/execution-integrity/workers/runtime-spec-writer.md from the project root and follow the assigned brief."

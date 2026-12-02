@@ -1,0 +1,4 @@
+name = "runtime-inventory"
+description = "Map one runtime surface to its actual entrypoints, owners, states, handoffs, and evidence."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/execution-integrity/workers/runtime-inventory.md from the project root and follow the assigned brief."

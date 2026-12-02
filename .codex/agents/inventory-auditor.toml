@@ -1,0 +1,5 @@
+name = "inventory-auditor"
+description = "Architecture inventory worker. Reads a bounded inventory brief, inspects code, and writes one inventory artifact."
+model_reasoning_effort = "medium"
+developer_instructions = """Read `.agents/skills/architecture/workers/inventory-auditor.md` from the ADW-2 project root, then follow the assigned brief. Use the specified method and evidence files. Load the coordinator skill only if the brief calls for it."""
+nickname_candidates = ["inventory-auditor"]

@@ -1,0 +1,5 @@
+name = "adw-scenario-writer"
+description = "Define executable user scenarios and screenshot assertions from the accepted feature trace."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/adw-scenario-writer.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["adw-scenario-writer"]

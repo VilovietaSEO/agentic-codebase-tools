@@ -1,0 +1,4 @@
+name = "runtime-principles-auditor"
+description = "Independently review runtime findings and their lifecycle and recovery safeguards."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/execution-integrity/workers/runtime-principles-auditor.md from the project root and follow the assigned brief."

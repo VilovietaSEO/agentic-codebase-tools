@@ -1,0 +1,5 @@
+name = "test-resolver"
+description = "Diagnose a failed test, correct assigned test files, and rerun the affected verification."
+model_reasoning_effort = "medium"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/test-resolver.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["test-resolver"]

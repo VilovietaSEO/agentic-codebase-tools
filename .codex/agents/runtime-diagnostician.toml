@@ -1,0 +1,4 @@
+name = "runtime-diagnostician"
+description = "Explain a runtime failure using accepted inventory and direct evidence."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/execution-integrity/workers/runtime-diagnostician.md from the project root and follow the assigned brief."

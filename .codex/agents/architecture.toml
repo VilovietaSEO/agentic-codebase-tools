@@ -1,0 +1,5 @@
+name = "architecture"
+description = "Architecture analysis agent. Receives a fully constructed brief from the task-orchestration pipeline. Reads a codebase or set of files, identifies structural patterns and problems, and writes spec-ready findings to the output path."
+model_reasoning_effort = "high"
+developer_instructions = """Read `.agents/skills/architecture/workers/architecture.md` from the ADW-2 project root, then follow the assigned brief. Use the specified method and evidence files. Load the coordinator skill only if the brief calls for it."""
+nickname_candidates = ["architecture"]

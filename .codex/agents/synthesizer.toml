@@ -1,0 +1,5 @@
+name = "synthesizer"
+description = "Architecture synthesis worker. Combines audit artifacts into plan, issues, or enrichment outputs."
+model_reasoning_effort = "high"
+developer_instructions = """Read `.agents/skills/architecture/workers/synthesizer.md` from the ADW-2 project root, then follow the assigned brief. Use the specified method and evidence files. Load the coordinator skill only if the brief calls for it."""
+nickname_candidates = ["synthesizer"]

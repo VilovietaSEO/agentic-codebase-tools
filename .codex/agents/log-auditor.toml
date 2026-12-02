@@ -1,0 +1,5 @@
+name = "log-auditor"
+description = "Check that the changed flow records actionable and safe diagnostic evidence."
+model_reasoning_effort = "high"
+developer_instructions = "Read .agents/skills/task-orchestration/workers/log-auditor.md from the ADW-2 project root, then follow the assigned brief."
+nickname_candidates = ["log-auditor"]

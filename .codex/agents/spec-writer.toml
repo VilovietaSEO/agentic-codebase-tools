@@ -1,0 +1,5 @@
+name = "spec-writer"
+description = "Architecture spec conversion worker. Produces universal-spec.md from completed audit artifacts."
+model_reasoning_effort = "high"
+developer_instructions = """Read `.agents/skills/architecture/workers/spec-writer.md` from the ADW-2 project root, then follow the assigned brief. Use the specified method and evidence files. Load the coordinator skill only if the brief calls for it."""
+nickname_candidates = ["spec-writer"]

@@ -1,0 +1,65 @@
+#!/bin/sh
+set -eu
+
+usage() {
+  cat <<'EOF'
+Usage: adw2 [--target DIRECTORY] COMMAND [ARGS...]
+
+Commands:
+  architecture  Run architecture inventory and audit workflows
+  workflow      Run design and specification workflows
+  orchestrate   Manage implementation tasks and execution integrity audits
+  tasks         Inspect and manage task records
+  audit         Read and write architecture audit records
+  graph         Index, query, and investigate source relationships
+  home          Print the ADW-2 toolkit directory
+
+The target defaults to CODEX_AGENT_ROOT or the current directory.
+Set ADW2_HOME to use an alternate toolkit installation.
+EOF
+}
+
+target=${CODEX_AGENT_ROOT:-$PWD}
+if [ "${1:-}" = --target ]; then
+  if [ "$#" -lt 2 ] || [ -z "$2" ]; then
+    printf '%s\n' 'Supply a directory after --target.' >&2
+    exit 2
+  fi
+  target=$2
+  shift 2
+fi
+
+case ${1:-} in
+  ''|-h|--help) usage; exit 0 ;;
+  home|graph|architecture|workflow|orchestrate|tasks|audit) action=$1; shift ;;
+  *) printf 'Unknown ADW-2 command: %s\n' "$1" >&2; usage >&2; exit 2 ;;
+esac
+
+toolkit=${ADW2_HOME:-$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)}
+if [ ! -f "$toolkit/.agents/scripts/runner-helpers.ts" ]; then
+  printf 'ADW-2 toolkit not found at %s. Set ADW2_HOME to its directory.\n' "$toolkit" >&2
+  exit 1
+fi
+toolkit=$(CDPATH='' cd -- "$toolkit" && pwd -P)
+if [ "$action" = home ]; then
+  printf '%s\n' "$toolkit"
+  exit 0
+fi
+
+CDPATH='' cd -- "$target"
+CODEX_AGENT_ROOT=$(pwd -P)
+export CODEX_AGENT_ROOT
+
+case $action in
+  graph) exec python3 "$toolkit/code-graph" "$@" ;;
+  architecture|workflow) script=$action-runner ;;
+  orchestrate) script=task-orchestration-runner ;;
+  audit) script=audit-db ;;
+  tasks) script=tasks ;;
+esac
+
+if [ ! -x "$toolkit/node_modules/.bin/tsx" ]; then
+  printf 'ADW-2 runner dependencies are missing. Run npm ci in %s.\n' "$toolkit" >&2
+  exit 1
+fi
+exec "$toolkit/node_modules/.bin/tsx" "$toolkit/.agents/scripts/$script.ts" "$@"
